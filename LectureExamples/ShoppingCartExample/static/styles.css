@@ -1,0 +1,23 @@
+.cookie-banner {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background-color: #f0f0f0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.cookie-banner p {
+    margin-bottom: 20px;
+}
+
+.cookie-buttons {
+    display: flex;
+    flex-direction: column;
+}
+
+.cookie-buttons button {
+    margin-bottom: 10px;
+}

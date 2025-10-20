@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Banner Example</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+        }
+        .cookie-banner button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    {% if request.cookies.get('cookies_accepted') != 'true' %}
+    <h1> Hello World </h1>
+    <div class="cookie-banner">
+        <h2>This website uses cookies</h2>
+        <p>We use cookies to provide you with the best experience.</p>
+        <form action="/set_cookie" method="post">            
+            <button type="submit" name="accept_cookies" value="accepted">Accept</button>
+            <button type="submit" name="decline_cookies" value="declined">Decline</button>
+        </form>
+
+        <!--p>We use cookies to ensure you get the best experience on our website.</p>
+        <button id="accept-cookies">Accept</button>
+        <button id="decline-cookies">Decline</button -->
+    </div>
+    {% endif %}
+    
+    <h1>Welcome to Our Website!</h1>    
+    {% if request.cookies.get('cookie_consent') == 'accepted' %}
+        <p><a href="/unset_cookie">Unset Cookie</a></p>
+    {% endif %}
+
+    <!--script>
+        document.getElementById('accept-cookies').addEventListener('click', function() {
+            fetch('/accept_cookies', { method: 'POST' })
+                .then(response => window.location.reload());
+        });
+
+        document.getElementById('decline-cookies').addEventListener('click', function() {
+            fetch('/decline_cookies', { method: 'POST' })
+                .then(response => window.location.reload());
+        });
+    </script-->
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Travel - Scenic Train Travel</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #181d50; /* Header color */
+            color: white;
+            padding: 30px;
+            font-style: oblique;
+            display: flex; /* Use flexbox for layout */
+            align-items: center; /* Center items vertically */
+            justify-content: center; /* Center title horizontally */
+            position: relative; /* Allows for absolute positioning of logo */
+        }
+        .header-content {
+            text-align: center; /* Center text within this container */
+        }
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+        header p {
+            margin: 5px 0; /* Space between title and subtitle */
+            font-size: 18px; /* Subtitle font size */
+        }
+        header img {
+            width: 100px; /* Logo width */
+            height: auto; /* Maintain aspect ratio */
+            position: absolute; /* Position logo absolutely */
+            left: 30px; /* Adjust left positioning */
+        }
+        nav {
+            background-color: #333;
+            overflow: hidden;
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #ddd;
+            color: black;
+            border-radius: 3px;
+        }
+        .menu-icon {
+            display: block;
+            padding: 14px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Show menu links for tablets and larger screens */
+        @media (min-width: 768px) {
+            nav a {
+                display: block;
+            }
+            .menu-icon {
+                display: none;
+            }
+        }
+        .hero {
+            background-image: url(static/backgroundtrain.jpg); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 400px;
+            text-align: center;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero h2 {
+            font-size: 50px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        .hero h2:hover {
+            transform: scale(1.1); 
+            opacity: 0.9; 
+        }
+        .container {
+            padding: 30px;
+        }
+        /* Responsive Layout for Services Section */
+        .service {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px;
+            flex-direction: column;
+            align-items: center;
+        }
+        .service div {
+            width: 100%;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin: 10px 0;
+        }
+        .service div img {
+            max-width: 100%;
+            height: 5cm;
+        }
+
+        /* Tablet layout adjustments */
+        @media (min-width: 600px) and (max-width: 1024px) {
+            .service {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+            .service div {
+                width: 45%; /* Adjust width for medium screens */
+            }
+        }
+
+        /* Desktop layout */
+        @media (min-width: 1025px) {
+            .service {
+                flex-direction: row;
+            }
+            .service div {
+                width: 30%; /* Original width for larger screens */
+            }
+        }
+        .features, .booking, .contact {
+            margin: 30px;
+        }
+        .booking a {
+            background-color: #181d50; /* Match button color to header */
+            color: white; /* Text color for button */
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .booking a:hover {
+            background-color: #1e2232; /* Slightly lighter for hover effect */
+        }
+        footer {
+            background-color: #181d50; /* Match footer color to header */
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="static/Horizon travel.png" alt="Horizon Travel Logo"> <!-- Logo -->
+        <div class="header-content">
+            <h1>Scenic Train Journeys</h1>
+            <p>Explore the UK by Rail</p>
+        </div>
+    </header>
+
+    <nav>
+        <a href=/home>Home</a>
+        <a href="#services">Our Trains</a>
+        <a href="#features">Onboard Comfort</a>
+        <a href="#booking">Book a Journey</a>
+        <a href="#contact">Contact Us</a>
+        <a href=/LoginPage>Login</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Discover the Beauty of Train Travel</h2>
+    </section>
+
+    <section class="container" id="services">
+        <h2>Our Train Services</h2>
+        <div class="service">
+            <div>
+                <img src="static/lux.jpg" alt="Luxury Train">
+                <h3>Luxury Trains</h3>
+                <p>Experience the height of luxury with first-class cabins, fine dining, and premium amenities.</p>
+            </div>
+            <div>
+                <img src="static/lox.jpg" alt="Sleeper Train">
+                <h3>Sleeper Trains</h3>
+                <p>Travel overnight in comfort with our sleeper trains, equipped with cozy beds and private cabins.</p>
+            </div>
+            <div>
+                <img src="static/lix.jpg" alt="Day Train">
+                <h3>Day Trains</h3>
+                <p>Perfect for scenic day trips, offering stunning views of landscapes and top destinations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container features" id="features">
+        <h2>Onboard Comfort & Services</h2>
+        <p>Enjoy a variety of premium onboard features designed to make your journey unforgettable:</p>
+        <ul>
+            <li>Spacious seating with reclining options</li>
+            <li>Onboard Wi-Fi for staying connected</li>
+            <li>Gourmet dining experiences</li>
+            <li>Private cabins for overnight journeys</li>
+            <li>Stunning panoramic windows for breathtaking views</li>
+        </ul>
+    </section>
+
+    <section class="container booking" id="booking">
+        <h2>Book Your Train Journey</h2>
+        <p>Ready for a scenic rail adventure? Use our easy booking system to plan your perfect trip.</p>
+        <a href="/TrainBooking" class="book-button">Book Now</a>
+    </section>
+
+    <section class="container contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Have questions or need assistance planning your trip? Our team is here to help!</p>
+        <p>Email: trains@horizontravel.com | Phone: +1 (800) 987-6543</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Horizon Travel | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

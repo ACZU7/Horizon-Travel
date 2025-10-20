@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Sales Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Monthly Sales Report</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Total Sales</th>
+                    <th>Total Bookings</th>
+                    <th>Average Sale per Booking</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in sales_reports %}
+                <tr>
+                    <td>{{ report.month }}</td>
+                    <td>${{ report.total_sales }}</td>
+                    <td>{{ report.total_bookings }}</td>
+                    <td>${{ report.average_sale_per_booking }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="navigation">
+            <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
+
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

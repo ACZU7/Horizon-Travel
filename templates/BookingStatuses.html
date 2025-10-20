@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Booking Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Check Booking Status</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('admin_logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <form action="{{ url_for('check_booking_status') }}" method="POST">
+            <label for="booking_id">Enter Booking ID:</label>
+            <input type="text" name="booking_id" id="booking_id" required>
+            <button type="submit" class="button">Check Status</button>
+        </form>
+
+        {% if booking %}
+        <h2>Booking Details</h2>
+        <table class="table">
+            <tr>
+                <th>Booking ID</th>
+                <td>{{ booking.idBooking }}</td>
+            </tr>
+            <tr>
+                <th>Departure City</th>
+                <td>{{ booking.deptCity }}</td>
+            </tr>
+            <tr>
+                <th>Arrival City</th>
+                <td>{{ booking.arrivCity }}</td>
+            </tr>
+            <tr>
+                <th>Departure Date</th>
+                <td>{{ booking.deptDate }}</td>
+            </tr>
+            <tr>
+                <th>Arrival Date</th>
+                <td>{{ booking.arrivDate }}</td>
+            </tr>
+            <tr>
+                <th>Number of Seats</th>
+                <td>{{ booking.noOfSeats }}</td>
+            </tr>
+            <tr>
+                <th>Total Fare</th>
+                <td>£{{ booking.totFare }}</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>{{ booking.status }}</td>
+            </tr>
+        </table>
+        {% elif booking is not none %}
+        <p>No booking found with the given ID.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Banner Example</title>
+    <style>
+        .cookie-banner {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #f0f0f0;
+            padding: 20px;
+            width: 200px;
+            border-right: 2px solid #ccc;
+            border: 2px solid black;            
+        }
+        .cookie-banner h2 {
+            font-size: 16px;
+            margin-top: 0;
+        }
+        .cookie-banner form {
+            margin-top: 10px;
+        }
+        .cookie-banner button {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    {% if request.cookies.get('cookie_consent') != 'accepted' %}
+    <div class="cookie-banner">
+        <h2>This website uses cookies</h2>
+        <p>We use cookies to provide you with the best experience.</p>
+        <form action="/set_cookie" method="post">
+            <label><input type="checkbox" name="accept_cookies" value="accepted"> I accept</label><br>
+            <button type="submit">Accept</button>
+            <button type="submit" name="decline_cookies" value="declined">Decline</button>
+        </form>
+    </div>
+    {% endif %}
+    <h1>Welcome to the website!</h1>
+    {% if request.cookies.get('cookie_consent') == 'accepted' %}
+    <p><a href="/unset_cookie">Unset Cookie</a></p>
+    {% endif %}
+</body>
+</html>

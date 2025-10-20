@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Booking</title>
+</head>
+<body>
+    <h1>Book Your Coach Travel</h1>
+    
+    <form action="/selectBooking" method="post">
+        <label for="departureslist">Select Departure City:</label>
+        <select name="departureslist" id="departureslist" required>
+            {% for city in departurelist %}
+                <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Next</button>
+    </form>
+
+</body>
+</html>
+
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

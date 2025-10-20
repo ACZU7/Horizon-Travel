@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Horizon Travel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header, footer {
+            background-color: #181d50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background-color: #333;
+            overflow: hidden;
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #ddd;
+            color: black;
+            border-radius: 3px;
+        }
+        .container {
+            padding: 30px;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="submit"] {
+            background-color: #181d50;
+            color: white;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #333;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Horizon Travel - Booking Confirmation</h1>
+</header>
+<nav>
+    <a href="/">Home</a>
+    <a href="/TrainTravel">Trains</a>
+    <a href="/CoachTravel">Coaches</a>
+    <a href="/AirTravel">Flights</a>
+    <a href="/LoginPage">Login</a>
+</nav>
+<div class="container">
+    <h1>Your Booking Has Been Confirmed!</h1>
+    <form action="/booking_receipt/{{ booking_data['idRoutes'] }}" method="GET">
+        <div class="booking-section">
+            <h3>Journey Details</h3>
+            <p><strong>Route ID:</strong> {{ booking_data['idRoutes'] }}</p>
+            <p><strong>Departure City:</strong> {{ booking_data['deptCity'] }}</p>
+            <p><strong>Arrival City:</strong> {{ booking_data['arrivCity'] }}</p>
+        </div>
+
+        <div class="booking-section">
+            <h3>Travel Schedule</h3>
+            <p><strong>Departure Date:</strong> {{ booking_data['deptDate'] }}</p>
+            <p><strong>Departure Time:</strong> {{ booking_data['deptTime'] }}</p>
+            <p><strong>Return Date:</strong> {{ booking_data['arrivDate'] }}</p>
+            <p><strong>Arrival Time:</strong> {{ booking_data['arrivTime'] }}</p>
+        </div>
+
+        <div class="booking-section">
+            <h3>Booking Details</h3>
+            <p><strong>Adult Seats:</strong> {{ booking_data['adultSeats'] }}</p>
+            <p><strong>Child Seats:</strong> {{ booking_data['childSeats'] }}</p>
+            <p><strong>Seat Type:</strong> {{ booking_data['seatType'] }}</p>
+            <p class="fare"><strong>Total Fare: £</strong>{{ booking_data['totFare'] }}</p>
+        </div>
+
+        <!-- Hidden inputs for form submission -->
+        <input type="hidden" name="idRoutes" value="{{ booking_data['idRoutes'] }}"/>
+        <input type="hidden" name="deptCity" value="{{ booking_data['deptCity'] }}"/>
+        <input type="hidden" name="arrivCity" value="{{ booking_data['arrivCity'] }}"/>
+        <input type="hidden" name="deptDate" value="{{ booking_data['deptDate'] }}"/>
+        <input type="hidden" name="deptTime" value="{{ booking_data['deptTime'] }}"/>
+        <input type="hidden" name="arrivDate" value="{{ booking_data['arrivDate'] }}"/>
+        <input type="hidden" name="arrivTime" value="{{ booking_data['arrivTime'] }}"/>
+        <input type="hidden" name="adultSeats" value="{{ booking_data['adultSeats'] }}"/>
+        <input type="hidden" name="childSeats" value="{{ booking_data['childSeats'] }}"/>
+        <input type="hidden" name="seatType" value="{{ booking_data['seatType'] }}"/>
+
+        <input type="submit" value="Proceed to Booking Receipt" />
+    </form>
+    <a href="/">Go to Home Page</a>
+</div>
+<footer>
+    &copy; 2025 Horizon Travel. All rights reserved.
+</footer>
+</body>
+</html>
+
+
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

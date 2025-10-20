@@ -1,0 +1,41 @@
+from flask import Flask, session, redirect, url_for, escape, request
+app = Flask(__name__)
+app.secret_key = 'SecretString'
+
+@app.route('/')
+def index():
+   if 'username' in session:
+     username = session['username']
+     return 'Logged in as ' + username + '<br>' + \
+     "<b><a href = '/logout'>click here to log out</a></b>"
+
+   return "Welcome! You are not logged in!<br><a href = '/login'></b>" + \
+      "Please click here to log in</b></a>"
+
+@app.route('/login', methods = ['GET', 'POST'])
+def login():
+   if request.method == 'POST':
+      session['username'] = request.form['username']
+      return redirect(url_for('index'))
+
+   return '''
+    
+   <form action = "" method = "post">
+      <p>User name:  <input type = 'text' name = 'username'></p>
+      <p><input type = 'submit' value = 'Login'>  </p>
+   </form>
+    
+   '''
+   
+@app.route('/logout')
+def logout():
+   # remove the username from the session if it is there
+   session.pop('username', None)
+   # session.clear() can also be used to clear all session variables
+   return '<h1> Session deleted! </h1> ' \
+      '<p> Go to <a href="/">login page </a> '
+   #return redirect(url_for('index'))
+
+if __name__ == '__main__':
+   app.run(port = 5001, debug = True)
+   

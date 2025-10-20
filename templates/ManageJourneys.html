@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Journeys</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Manage Journeys</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('admin_logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <form action="{{ url_for('manage_journeys') }}" method="POST">
+        <input type="hidden" name="action" value="add">
+        <label for="deptCity">Departure City:</label>
+        <input type="text" name="deptCity" required>
+        <label for="arrivCity">Arrival City:</label>
+        <input type="text" name="arrivCity" required>
+        <label for="price">Price:</label>
+        <input type="number" name="price" required>
+        <button type="submit">Add Journey</button>
+    </form>
+
+    <h2>Existing Journeys</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Departure City</th>
+            <th>Arrival City</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+        {% for journey in journeys %}
+        <tr>
+            <td>{{ journey.id }}</td>
+            <td>{{ journey.deptCity }}</td>
+            <td>{{ journey.arrivCity }}</td>
+            <td>{{ journey.price }}</td>
+            <td>
+                <form action="{{ url_for('manage_journeys') }}" method="POST" style="display:inline;">
+                    <input type="hidden" name="action" value="update">
+                    <input type="hidden" name="journey_id" value="{{ journey.id }}">
+                    <input type="text" name="deptCity" value="{{ journey.deptCity }}" required>
+                    <input type="text" name="arrivCity" value="{{ journey.arrivCity }}" required>
+                    <input type="number" name="price" value="{{ journey.price }}" required>
+                    <button type="submit">Update</button>
+                </form>
+                <form action="{{ url_for('manage_journeys') }}" method="POST" style="display:inline;">
+                    <input type="hidden" name="action" value="delete">
+                    <input type="hidden" name="journey_id" value="{{ journey.id }}">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Banner Example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="cookie-banner" class="cookie-banner">
+        <p>This website uses cookies to improve your experience. <a href="/privacy-policy">Learn more</a></p>
+        <div class="cookie-buttons">
+            <button id="accept-btn" onclick="acceptCookies()">Accept</button>
+            <button id="decline-btn" onclick="declineCookies()">Decline</button>
+        </div>
+    </div>
+    <script>
+        function acceptCookies() {
+            fetch('/set_cookie', {
+                method: 'POST'
+            }).then(response => {
+                if (response.ok) {
+                    document.getElementById('cookie-banner').style.display = 'none';
+                }
+            });
+        }
+
+        function declineCookies() {
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

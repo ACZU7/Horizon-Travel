@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booking Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            max-width: 600px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+            color: #181d50;
+        }
+        .receipt {
+            margin-top: 20px;
+        }
+        .receipt p {
+            margin: 5px 0;
+        }
+        .receipt .highlight {
+            font-weight: bold;
+            color: #333;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Booking Receipt</h1>
+    <div class="receipt">
+        <p><span class="highlight">Booking ID:</span> {{ booking['idBooking'] }}</p>
+        <p><span class="highlight">Departure City:</span> {{ route['deptCity'] }}</p>
+        <p><span class="highlight">Arrival City:</span> {{ route['arrivCity'] }}</p>
+        <p><span class="highlight">Departure Date:</span> {{ booking['deptDate'] }}</p>
+        <p><span class="highlight">Return Date:</span> {{ booking['arrivDate'] }}</p>
+        <p><span class="highlight">Number of Seats:</span> {{ booking['noOfSeats'] }}</p>
+        <p><span class="highlight">Seat Type:</span> {{ booking['seatType'] }}</p>
+        <p><span class="highlight">Total Fare:</span> £{{ booking['totFare'] }}</p>
+    </div>
+    <div class="footer">
+        Thank you for booking with Horizon Travel!
+    </div>
+</body>
+</html>
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

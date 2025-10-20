@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Booking - Horizon Travel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #181d50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 40px;
+        }
+        nav {
+            background-color: #333;
+            overflow: hidden;
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        nav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        .container {
+            padding: 30px;
+        }
+        footer {
+            background-color: #181d50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Horizon Travel - Air Booking</h1>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/TrainTravel">Trains</a>
+        <a href="/CoachTravel">Coaches</a>
+        <a href="/AirTravel">Flights</a>
+        <a href="/LoginPage">Login</a>
+    </nav>
+    <div class="container">
+        <h2>Book Your Flight</h2>
+        <form action="/selectAirBooking/" method="POST">
+            <label for="departure">Select departure city:</label>
+            <select name="departureslist" id="departure" onchange="getarrivalcity(this.value)">
+                {% for departure in departurelist %}
+                    <option value="{{ departure }}">{{ departure }}</option>
+                {% endfor %}
+            </select>
+            <br/><br/>
+            <label for="arrival">Select arrival city:</label>
+            <select name="arrivalslist" id="arrival">
+                <option>Select a city</option>
+            </select>
+            <br/><br/>
+            <label for="outdate">Select outgoing date:</label>
+            <input type="date" name="outdate" id="outdate" required />
+            <br/><br/>
+            <label for="returndate">Select return date:</label>
+            <input type="date" name="returndate" id="returndate" required />
+            <br/><br/>
+            <label for="adultseats">Select adult seats:</label>
+            <input type="number" name="adultseats" id="adultseats" required min="0" max="130" />
+            <br/><br/>
+            <label for="childseats">Select child seats:</label>
+            <input type="number" name="childseats" id="childseats" value="0" min="0" max="130"/>
+            <br/><br/>
+            <label for="seat_type">Seat Type:</label>
+            <select name="seat_type" id="seat_type" required>
+                <option value="Business">Business</option>
+                <option value="Economy">Economy</option>
+            </select>
+            <br/>
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const adultSeatsInput = document.getElementById("adultseats");
+                    const childSeatsInput = document.getElementById("childseats");
+                    const form = document.querySelector("form");
+            
+                    form.addEventListener("submit", function (event) {
+                        const totalSeats = parseInt(adultSeatsInput.value || 0) + parseInt(childSeatsInput.value || 0);
+                        if (totalSeats > 130) {
+                            event.preventDefault(); // Prevent form submission
+                            alert("The total number of seats cannot exceed 130.");
+                        }
+                    });
+                });
+            </script>
+            <input type="submit" value="Proceed Booking" />
+        </form>
+    </div>
+    <script>
+        // Fetch arrival cities based on the selected departure city
+        function getarrivalcity(deptcity) {
+            const req = new XMLHttpRequest();
+            const arrivalslist = document.getElementById('arrival');
+    
+            req.onreadystatechange = function () {
+                if (req.readyState === 4 && req.status === 200) {
+                    const response = JSON.parse(req.responseText);
+                    arrivalslist.innerHTML = ""; // Clear existing options
+                    response.returncities.forEach(function (city) {
+                        arrivalslist.add(new Option(city, city));
+                    });
+                }
+            };
+    
+            req.open('GET', '/returncity/?q=' + deptcity);
+            req.send();
+        }
+    
+        // Set the minimum date for the date inputs to today's date
+        document.addEventListener("DOMContentLoaded", function () {
+            const today = new Date().toISOString().split("T")[0];
+            const outdateInput = document.getElementById("outdate");
+            const returndateInput = document.getElementById("returndate");
+    
+            outdateInput.setAttribute("min", today);
+            returndateInput.setAttribute("min", today);
+    
+            outdateInput.addEventListener("change", function () {
+                returndateInput.setAttribute("min", outdateInput.value);
+            });
+    
+            returndateInput.addEventListener("change", function () {
+                outdateInput.setAttribute("max", returndateInput.value);
+            });
+        });
+    </script>
+    <footer>
+        &copy; 2025 Horizon Travel. All rights reserved.
+    </footer>
+</body>
+</html>
+
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

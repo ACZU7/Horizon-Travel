@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent</title>
+</head>
+<body>
+    <h1>Welcome to our website!</h1>
+    <p>This website uses cookies to improve your experience. Please click the button below to accept the use of cookies.</p>
+    <button id="acceptButton">Accept Cookies</button>
+    <script>
+        document.getElementById("acceptButton").addEventListener("click", function() {
+            document.cookie = "cookies_accepted=true; expires=Fri, 19 Feb 2025 23:59:59 GMT; path=/";
+            alert("Cookies accepted!");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Prices</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Manage Prices</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('admin_logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+    <form action="{{ url_for('manage_prices') }}" method="POST">
+        <label for="journey_id">Journey ID:</label>
+        <input type="number" name="journey_id" required>
+        <label for="new_price">New Price:</label>
+        <input type="number" name="new_price" required>
+        <button type="submit">Update Price</button>
+    </form>
+
+    <h2>Existing Journeys</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Departure City</th>
+            <th>Arrival City</th>
+            <th>Price</th>
+        </tr>
+        {% for journey in journeys %}
+        <tr>
+            <td>{{ journey.id }}</td>
+            <td>{{ journey.deptCity }}</td>
+            <td>{{ journey.arrivCity }}</td>
+            <td>{{ journey.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->

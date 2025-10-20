@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('admin_logout') }}">Logout</a></li>
+                <li><a href="{{ url_for('update_admin_password') }}">Update Admin Password</a></li>
+                <li><a href="{{ url_for('update_user_password') }}">Update User Password</a></li>
+                <li><a href="{{ url_for('check_booking_status') }}">Check Booking Status</a></li>
+                <li><a href="{{ url_for('manage_users') }}">Manage Users</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Monthly Sales Report</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Total Sales</th>
+                    <th>Total Bookings</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if monthly_sales %}
+                {% for row in monthly_sales %}
+                <tr>
+                    <td>{{ row.month }}</td>
+                    <td>{{ row.year }}</td>
+                    <td>£{{ row.total_sales }}</td>
+                    <td>{{ row.total_bookings }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="4">No data available.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <h2>Sales for Each Journey</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Departure City</th>
+                    <th>Arrival City</th>
+                    <th>Total Bookings</th>
+                    <th>Total Sales</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if journey_sales %}
+                {% for row in journey_sales %}
+                <tr>
+                    <td>{{ row.deptCity }}</td>
+                    <td>{{ row.arrivCity }}</td>
+                    <td>{{ row.total_bookings }}</td>
+                    <td>£{{ row.total_sales }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="4">No data available.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <h2>Top Customers</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Total Bookings</th>
+                    <th>Total Spent</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if top_customers %}
+                {% for customer in top_customers %}
+                <tr>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.total_bookings }}</td>
+                    <td>£{{ customer.total_spent }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="4">No data available.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
+
+
+
+<!---- Student Name: Omar Abdelatty-->
+<!-- Studenet ID:23077327-->
+ <!-- admin username: admin@example.com -->
+<!-- admin password: Omar256Fathy -->

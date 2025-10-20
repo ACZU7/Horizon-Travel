@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Server-Side Session</title>
+</head>
+<body>
+    {% if user %}
+        <h2>Welcome, {{ user }}! </h2> 
+        <h2>Your role is, {{ role }}</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+        <form method="POST" action="{{ url_for('login') }}">
+            <input type="text" name="username" placeholder="Enter your name" required>
+            <button type="submit">Login</button>
+        </form>
+    {% endif %}
+</body>
+</html>
